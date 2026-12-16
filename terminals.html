@@ -1,0 +1,141 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Team</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#3F2621;font:15px/1.4 Inter,-apple-system,sans-serif;overflow-x:hidden}
+header{padding:36px 40px 0}
+h1{font:400 32px/1.1 Newsreader,Georgia,serif;letter-spacing:-.5px;margin:0 0 6px}
+header p{margin:0;color:#6B5F58;font-size:14px}
+#offen{margin:20px 40px 4px;max-width:760px}
+.fkopf{font-size:12.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:#5B000C;padding-bottom:8px}
+.bitte{border-top:1px solid #F0DDDB;cursor:pointer}
+.bz{display:flex;align-items:center;gap:12px;min-height:46px}
+.bz .gesicht{font-size:20px}.bz b{font-weight:600;font-size:15px}.bz .wer2{flex-grow:1;color:#6B5F58;font-size:13.5px}
+.bz i{font-style:normal;color:#A39A92;font-size:18px;transition:transform .2s}.bitte.auf .bz i{transform:rotate(90deg)}
+.bt{display:none;padding:0 0 14px 32px}.bitte.auf .bt{display:block}
+.bt .t{display:block;font-size:15px;line-height:1.5;text-wrap:pretty}.bt small{display:block;margin-top:6px;font-size:13.5px;color:#6B5F58;line-height:1.45}
+#rahmen{transform-origin:0 0;margin:8px 0 0 40px}
+#feld{position:relative;width:1100px;height:760px}
+#feld>svg{position:absolute;inset:0}
+.karte{position:absolute;width:284px;height:96px;margin:-48px 0 0 -142px;display:flex;align-items:center;gap:12px;padding:0 14px;background:#fff;border:1px solid #ECE7E1;border-radius:18px;cursor:pointer;text-align:left;font:inherit;color:inherit;box-shadow:0 1px 2px rgba(63,38,33,.04);transition:box-shadow .2s,border-color .2s,transform .2s}
+.karte:hover{box-shadow:0 6px 20px rgba(63,38,33,.08);transform:translateY(-1px)}
+.karte.gewaehlt{border-color:#6B7452;box-shadow:0 0 0 3px rgba(107,116,82,.14)}
+.karte.matt{opacity:.45}
+.bild{position:relative;width:52px;height:52px;border-radius:26px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.gesicht{font-size:30px;line-height:1;font-family:'Apple Color Emoji',sans-serif;transform:translateY(1px)}
+.ring{position:absolute;inset:-4px;border-radius:50%;border:2px solid transparent}
+.arbeitet .ring{border-color:#6B7452 transparent #6B7452 transparent;animation:dreh 1.6s linear infinite}
+.hintergrund .ring{border-color:#B9BFA6 transparent #B9BFA6 transparent;animation:dreh 3.2s linear infinite}
+.hintergrund .stand{color:#6B5F58}
+.fertig .ring{border-color:#D5DAC6}.frage .ring,.fragt .ring{border-color:#5B000C}
+.marke{position:absolute;right:-3px;bottom:-3px;width:18px;height:18px;border-radius:9px;border:2px solid #fff;display:none;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600}
+.fertig .marke{display:flex;background:#6B7452}.frage .marke,.fragt .marke{display:flex;background:#5B000C}
+.wer{display:flex;flex-direction:column;gap:2px;min-width:0}
+.titel{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr{font-size:12.5px;color:#6B5F58}
+.stand{font-size:12.5px;font-weight:500}
+.arbeitet .stand{color:#6B5F58}.zu .stand{color:#A39A92}.zu .bild{filter:grayscale(1);opacity:.55}.fertig .stand{color:#4A5138}.frage .stand,.fragt .stand{color:#5B000C;font-weight:600}.still .stand{color:#A39A92}
+.punkte i{display:inline-block;width:3px;height:3px;border-radius:2px;background:#6B5F58;margin-left:2px;animation:huepf 1.2s infinite}
+.punkte i:nth-child(2){animation-delay:.15s}.punkte i:nth-child(3){animation-delay:.3s}
+.schild{position:absolute;transform:translate(-50%,-50%);padding:2px 8px;border-radius:10px;background:#fff;font-size:11.5px;white-space:nowrap;color:#A39A92;pointer-events:none;transition:opacity .2s}
+.schild.geliefert{color:#4A5138}.schild.offen{color:#5B000C;font-weight:600;background:#FBF1F0}
+.schild.matt{opacity:.15}.schild.stark{font-weight:600;font-size:12.5px}
+path.kante{fill:none;stroke-width:1.5;transition:opacity .2s}
+path.geplant{stroke:#D9D2C9;stroke-dasharray:3 5}
+path.geliefert{stroke:#6B7452}
+path.offen{stroke:#5B000C;stroke-dasharray:6 6;animation:fluss 1s linear infinite}
+path.matt{opacity:.12}
+#legende{display:flex;gap:22px;padding:0 40px 28px;font-size:12.5px;color:#6B5F58}
+#legende span{display:flex;align-items:center;gap:8px}
+#legende i{display:inline-block;width:26px;border-top:2px solid #6B7452}
+#legende i.o{border-top:2px dashed #5B000C}#legende i.g{border-top:2px dotted #D9D2C9}
+aside{position:fixed;top:0;right:0;bottom:0;width:400px;max-width:92vw;background:#fff;border-left:1px solid #ECE7E1;box-shadow:-12px 0 40px rgba(63,38,33,.08);padding:32px 28px;overflow:auto;transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+aside.offen{transform:none}
+aside .zu{position:absolute;top:18px;right:18px;width:36px;height:36px;border:none;border-radius:18px;background:#FAF5EF;color:#3F2621;font-size:18px;cursor:pointer}
+aside .kopf{display:flex;align-items:center;gap:14px;margin:0 40px 18px 0}
+aside h2{font:400 22px/1.15 Newsreader,Georgia,serif;letter-spacing:-.3px;margin:0}
+aside .chip{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;background:#FAF5EF;font-size:13px;font-weight:600;margin-bottom:8px}
+aside .chip.fertig{background:#EEF1E6;color:#4A5138}aside .chip.frage,aside .chip.fragt{background:#FBF1F0;color:#5B000C}aside .chip.arbeitet{color:#6B5F58}aside .chip.still{color:#A39A92}
+aside h3{margin:24px 0 6px;font-size:12.5px;font-weight:600;letter-spacing:.3px;text-transform:uppercase}
+aside p{margin:0;font-size:15px;line-height:1.5;color:#3F2621;text-wrap:pretty}
+aside p.leer{color:#A39A92}
+aside code{display:block;margin-top:8px;padding:12px 14px;border-radius:12px;background:#FAF5EF;font:13px/1.5 ui-monospace,Menlo,monospace;user-select:all;word-break:break-all}
+aside .zeile{display:flex;gap:10px;align-items:baseline;padding:10px 0;border-top:1px solid #ECE7E1;font-size:14px}
+aside .zeile b{font-weight:600;flex-shrink:0}aside .zeile span{flex-grow:1;color:#6B5F58}
+aside .zeile em{font-style:normal;font-size:12px;font-weight:600;flex-shrink:0}
+em.geliefert{color:#4A5138}em.offen{color:#5B000C}em.geplant{color:#A39A92}
+@keyframes dreh{to{transform:rotate(360deg)}}
+@keyframes huepf{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-3px);opacity:1}}
+@keyframes fluss{to{stroke-dashoffset:-12}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header><h1 id="h">Dein Team</h1><p id="u"></p></header>
+<div id="offen"></div><div id="rahmen"><div id="feld"><svg id="linien" viewBox="0 0 1100 760"><defs>
+<marker id="pf-geliefert" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7452"/></marker>
+<marker id="pf-offen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B000C"/></marker>
+<marker id="pf-geplant" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D9D2C9"/></marker>
+</defs><g id="kanten"></g></svg><div id="karten"></div><div id="schilder"></div></div></div>
+<div id="legende"><span><i></i>geliefert</span><span><i class="o"></i>wird gerade gebraucht</span><span><i class="g"></i>geplant</span></div>
+<aside id="blatt"></aside>
+<script>
+const ICH='@inhaber';const name=()=>D.inhaber||'Du';let HOCH=760;const ORT={[ICH]:1,'Terminal 1':1,'Terminal 2':1,'Terminal 3':1,'Terminal 4':1,'Terminal 5':1,'Terminal 6':1};const POS={[ICH]:[550,64],'Terminal 1':[550,210],'Terminal 2':[190,370],'Terminal 3':[910,370],'Terminal 4':[550,480],'Terminal 5':[910,670],'Terminal 6':[190,670]};
+const FARBE={[ICH]:'#F1DADA','Terminal 1':'#EBDCD3','Terminal 2':'#DDE2CC','Terminal 3':'#E8E0C8','Terminal 4':'#E3D5DA','Terminal 5':'#D8DDD0','Terminal 6':'#EAE3D8'};
+const TXT={arbeitet:'arbeitet',fertig:'fertig, nichts offen',fragt:'hat eine Frage an dich',frage:'braucht deine Freigabe',still:'noch keine Meldung',hintergrund:'ein Befehl läuft noch',zu:'geschlossen'};
+const ST={geliefert:'geliefert',offen:'wird gebraucht',geplant:'geplant'};
+const EMOJI={[ICH]:'👑','Terminal 1':'👩‍🎨','Terminal 2':'👩‍💻','Terminal 3':'💁‍♀️','Terminal 4':'🙋‍♀️','Terminal 5':'👩‍🔧','Terminal 6':'🕵️‍♀️'};const kopf=n=>'<span class="gesicht">'+(EMOJI[n]||'🧑')+'</span>';
+const AUF=new Set();let roh='',D={sessions:{},rollen:{}},wahl=decodeURIComponent(location.hash.slice(1))||'';
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function stand(){const j=Date.now()/1000,neu={};for(const v of Object.values(D.sessions||{})){if(!/^Terminal \d+$/.test(v.name))continue;if(!neu[v.name]||neu[v.name].seit<v.seit)neu[v.name]=v}return neu}
+function zust(v){return !v?'still':(v.zustand==='fertig'&&v.frage?'fragt':v.zustand)}
+function seit(v){if(!v)return'';const m=Math.floor((Date.now()/1000-v.seit)/60);return m<1?'gerade eben':m<90?'seit '+m+' min':m<2880?'seit '+Math.floor(m/60)+' h':'seit '+Math.floor(m/1440)+' Tagen'}
+function rand(a,b){const dx=b[0]-a[0],dy=b[1]-a[1],hw=142+8,hh=48+8,t=Math.min(Math.abs(dx)?hw/Math.abs(dx):9,Math.abs(dy)?hh/Math.abs(dy):9);return[a[0]+dx*t,a[1]+dy*t]}
+function zeichne(){
+ const neu=stand(),R=D.rollen||{},P=R.personen||{},U=uebergaben(R);
+ const mehr=[...new Set([...Object.keys(P),...Object.keys(neu)])].filter(n=>!ORT[n]).sort((a,b)=>a.localeCompare(b,'de',{numeric:true}));
+ for(const n of Object.keys(POS))if(!ORT[n])delete POS[n];mehr.forEach((n,i)=>{POS[n]=[190+(i%3)*360,840+Math.floor(i/3)*150]});
+ const hoch=760+(mehr.length?Math.ceil(mehr.length/3)*150+20:0);document.getElementById('feld').style.height=hoch+'px';document.getElementById('linien').setAttribute('viewBox','0 0 1100 '+hoch);HOCH=hoch;passe();
+ const namen=[ICH,...Object.keys(POS).filter(n=>n!==ICH&&(P[n]||neu[n]))];
+ const nah=n=>!wahl||n===wahl||U.some(u=>(u.von===wahl&&u.an===n)||(u.an===wahl&&u.von===n));
+ let k='',s='';
+ for(const u of U){if(u.von===ICH)continue;const a=POS[u.von],b=POS[u.an];if(!a||!b)continue;const p=rand(a,b),q=rand(b,a),matt=wahl&&u.von!==wahl&&u.an!==wahl;
+  k+=`<path class="kante ${u.status}${matt?' matt':''}" marker-end="url(#pf-${u.status})" d="M${p[0]} ${p[1]}L${q[0]} ${q[1]}"/>`;
+  s+=`<div class="schild ${u.status}${matt?' matt':''}${wahl&&!matt?' stark':''}" style="left:${(p[0]+q[0])/2}px;top:${(p[1]+q[1])/2}px">${esc(u.was)}</div>`}
+ document.getElementById('kanten').innerHTML=k;document.getElementById('schilder').innerHTML=s;
+ let h='',warten=0;
+ for(const n of namen){const v=neu[n],zu=n===ICH?'du':zust(v),p=P[n]||{},pos=POS[n];if(zu==='fragt'||zu==='frage')warten++;
+  const offen=n===ICH?U.filter(u=>u.von===ICH&&u.status==='offen').length:0;
+  h+=`<button class="karte ${zu}${wahl===n?' gewaehlt':''}${nah(n)?'':' matt'}" style="left:${pos[0]}px;top:${pos[1]}px" data-n="${esc(n)}">
+  <span class="bild" style="background:${FARBE[n]||'#EAE3D8'}"><span class="ring"></span>${kopf(n)}<span class="marke">${zu==='frage'?'!':zu==='fragt'?'?':'✓'}</span></span>
+  <span class="wer"><span class="titel">${n===ICH?esc(name()):esc(p.titel||n)}</span><span class="nr">${n===ICH?'Du entscheidest':esc(n)}</span>
+  <span class="stand">${n===ICH?(offen?(offen===1?'1 Frage offen':offen+' Fragen offen'):'nichts offen'):esc(TXT[zu])+(zu==='arbeitet'||zu==='hintergrund'?'<span class="punkte"><i></i><i></i><i></i></span>':'')}</span></span></button>`}
+ document.getElementById('karten').innerHTML=h;
+ const fr=U.filter(u=>u.von===ICH&&u.status==='offen');
+ document.getElementById('offen').innerHTML=fr.length?'<div class="fkopf">Offene Fragen an dich · beantworten in Terminal 1</div>'+fr.map(u=>`<div class="bitte${AUF.has(u.was)?' auf':''}" data-f="${esc(u.was)}"><div class="bz">${kopf(u.an)}<b>${esc(u.was)}</b><span class="wer2">${esc((P[u.an]||{}).titel||u.an)}</span><i>›</i></div><div class="bt"><span class="t">${esc(u.frage||'')}</span>${u.folge?'<small>'+esc(u.folge)+'</small>':''}</div></div>`).join(''):'';
+ document.title=(warten?'('+warten+') ':'')+'Team';
+ const fz=U.filter(u=>u.von===ICH&&u.status==='offen').length;
+ document.getElementById('h').textContent=fz?(fz===1?'Eine Frage an dich':fz+' Fragen an dich'):warten?(warten===1?'Eine braucht dich':warten+' brauchen dich'):'Niemand braucht dich gerade';
+ document.getElementById('u').textContent='Klick auf eine Person zeigt, woran sie arbeitet. Übergaben: Stand '+(R.stand||'unbekannt')+'.';
+ blatt(neu,P,U)}
+function uebergaben(R){const ist=x=>x===name()||x==='Du'||x===ICH?ICH:x;return(R.uebergaben||[]).map(u=>({...u,von:ist(u.von),an:ist(u.an)}))}
+function blatt(neu,P,U){const b=document.getElementById('blatt');if(!wahl||!POS[wahl]){b.className='';return}
+ const v=neu[wahl],p=P[wahl]||{},zu=wahl===ICH?'':zust(v);
+ const rein=U.filter(u=>u.an===wahl),raus=U.filter(u=>u.von===wahl);
+ const liste=(l,wer)=>l.length?l.map(u=>`<div class="zeile"><b>${esc(u[wer]===ICH?name():((P[u[wer]]||{}).titel)||u[wer])}</b><span>${esc(u.was)}${u.frage?'<br>'+esc(u.frage):''}</span><em class="${u.status}">${ST[u.status]||u.status}</em></div>`).join(''):'<p class="leer">Nichts.</p>';
+ b.innerHTML=`<button class="zu" aria-label="Schließen">×</button><div class="kopf"><span class="bild" style="background:${FARBE[wahl]}">${kopf(wahl)}</span><div><h2>${wahl===ICH?esc(name()):esc(p.titel||wahl)}</h2><span class="nr">${wahl===ICH?'Du entscheidest':esc(wahl)+(p.aufgabe?' · '+esc(p.aufgabe):'')}</span></div></div>`+
+ (wahl===ICH?'':`<span class="chip ${zu}">${esc(TXT[zu])}${v?' · '+seit(v):''}</span>
+ ${zu==='fragt'?'<h3>Fragt dich</h3><p>'+esc(v.frage)+'</p>':''}<h3>Dein letzter Auftrag</h3><p class="${v&&v.auftrag?'':'leer'}">${esc(v&&v.auftrag)||'Noch nichts gemeldet.'}</p>
+ <h3>Letzte Antwort</h3><p class="${v&&v.antwort?'':'leer'}">${esc(v&&v.antwort)||'Noch nichts gemeldet.'}</p>`)+
+ (zu==='zu'&&v&&v.id?`<h3>Wieder öffnen</h3><p>Die Sitzung ist geschlossen, ihr Stand ist gesichert. Im Terminal eingeben:</p><code>cd ${esc(v.ordner||'~')} && claude --resume ${esc(v.id)}</code>`:'')+
+ `<h3>${wahl===ICH?'Bekommst du von':'Bekommt von'}</h3>${liste(rein,'von')}<h3>${wahl===ICH?'Das Team wartet auf dich bei':'Gibt weiter an'}</h3>${liste(raus,'an')}`;
+ b.className='offen'}
+document.addEventListener('click',e=>{const f=e.target.closest('.bitte');if(f){const w=f.dataset.f;AUF.has(w)?AUF.delete(w):AUF.add(w);f.classList.toggle('auf');return}
+ const k=e.target.closest('.karte,.karte-link');
+ if(k){wahl=wahl===k.dataset.n?'':k.dataset.n}else if(e.target.closest('.zu')||!e.target.closest('aside')){if(!wahl)return;wahl=''}else return;
+ history.replaceState(null,'',wahl?'#'+encodeURIComponent(wahl):location.pathname);zeichne()});
+function passe(){const f=Math.min(1,(innerWidth-80)/1100),r=document.getElementById('rahmen');r.style.transform='scale('+f+')';r.style.height=HOCH*f+'px'}
+addEventListener('resize',passe);
+passe();
+window.TERMINALS=function(d){const n=JSON.stringify(d);if(n!==roh){roh=n;D=d;zeichne()}};
+function lade(){const s=document.createElement('script');s.src='terminals-daten.js?t='+Date.now();s.onload=s.onerror=()=>s.remove();document.head.appendChild(s)}
+lade();setInterval(lade,3000);setInterval(()=>{if(wahl)zeichne()},30000);
+</script></body></html>

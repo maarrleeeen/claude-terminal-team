@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "beschreibung": "Claude-Code-Uebergabesystem. Projekterkennung ueber Muster (regulaere Ausdruecke, Kleinschreibung) gegen cwd, Repo-Wurzel, Haupt-Repo und origin-URL. Trifft kein oder mehr als ein Projekt, gilt die Session als UNKLAR und der Skill fragt nach.",
+ "inhaber": "Du",
+ "schwellen": {"vorbereiten": 90, "sichern": 97},
+ "aktiv_minuten": 20,
+ "verlauf_eintraege_in_datei": 30,
+ "projekte": {
+  "projekt-a": {
+   "beschreibung": "Beispiel: Web-App",
+   "hauptrepo": "~/Developer/projekt-a",
+   "basis": "origin/main",
+   "worktree_ordner": "~/Developer/projekt-a-wt",
+   "dateien_kopieren": [".env.local"],
+   "nach_worktree": "npm ci",
+   "muster": ["/projekt-a\\b"]
+  },
+  "projekt-b": {
+   "beschreibung": "Beispiel: Skripte",
+   "hauptrepo": "~/Developer/projekt-b",
+   "basis": "origin/main",
+   "muster": ["/projekt-b\\b"]
+  }
+ }
+}

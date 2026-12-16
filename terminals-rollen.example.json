@@ -1,0 +1,10 @@
+{
+ "stand": "noch nicht gepflegt",
+ "plan": "",
+ "personen": {
+  "Terminal 1": {"titel": "Kommandozentrale", "aufgabe": "Sammelt Fragen, gibt Antworten weiter, pflegt diese Seite"},
+  "Terminal 2": {"titel": "Head of App", "aufgabe": "Baut das neue Feature"}
+ },
+ "uebergaben": [],
+ "sitzungen": {}
+}

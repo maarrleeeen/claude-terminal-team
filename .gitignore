@@ -1,0 +1,21 @@
+# Laufzeitdaten, nie committen
+config.json
+config.json.*
+terminals.json
+terminals-daten.js
+*-daten.js
+terminals-rollen.json
+*rollen*.json
+!terminals-rollen.example.json
+melden-handy.json
+ton-aus
+INDEX.md
+sessions/
+*/sessions/
+.state/
+_UNKLAR/
+*.bak*
+*.tmp
+__pycache__/
+*.pyc
+.DS_Store

@@ -1,0 +1,68 @@
+#!/bin/bash
+# Interaktiv: Weiterarbeiten oder neues Thema, dann Tool dort starten. Aufruf: neu
+# Projekte kommen aus config.json im Basisordner (CLAUDE_HANDOFFS_DIR, sonst ~/.claude-handoffs).
+BIN="$(cd "$(dirname "$0")" && pwd)"
+PY="${PYTHON:-python3}"
+ROOT="$("$PY" "$BIN/hooklib.py" root)"
+frage() { local a; read -r -p "$1 " a; echo "$a"; }
+
+PROJEKTE=$("$PY" "$BIN/hooklib.py" projekte)
+[ -n "$PROJEKTE" ] || { echo "Keine Projekte in $ROOT/config.json (Vorlage: config.example.json)"; exit 1; }
+echo; echo "Welches Projekt?"
+i=0; while read -r p; do i=$((i+1)); echo "  $i) $p"; done <<< "$PROJEKTE"
+N=$(frage 'Nummer:')
+P=$(sed -n "${N}p" <<< "$PROJEKTE")
+[ -n "$P" ] || { echo "Abbruch"; exit 1; }
+REPO="$("$PY" "$BIN/hooklib.py" feld "$P" hauptrepo)"
+WTO="$("$PY" "$BIN/hooklib.py" feld "$P" worktree_ordner)"; WTO="${WTO:-$REPO-wt}"
+NACH="$("$PY" "$BIN/hooklib.py" feld "$P" nach_worktree)"
+[ -d "$REPO" ] || { echo "Hauptrepo fehlt: $REPO"; exit 1; }
+
+# Offene Arbeitsordner (ohne Hauptordner), neueste zuerst
+LISTE=$(mktemp); trap 'rm -f "$LISTE"' EXIT
+git -C "$REPO" worktree list --porcelain | awk '/^worktree /{print $2}' | while read -r p; do
+  case "$p" in "$REPO"|/private/*|*/.Trash/*) continue ;; esac
+  [ -d "$p" ] || continue
+  echo "$(stat -f %m "$p" 2>/dev/null || stat -c %Y "$p")|$p"
+done | sort -rn | head -9 | cut -d'|' -f2 > "$LISTE"
+
+echo; echo "Woran arbeiten?"
+echo "  0) Neues Thema"
+i=0
+while read -r p; do
+  i=$((i+1))
+  a=$(git -C "$p" status --porcelain 2>/dev/null | wc -l | tr -d ' ')
+  t=$(git -C "$p" log -1 --format='%s' 2>/dev/null | cut -c1-60)
+  echo "  $i) $(basename "$p")  [$([ "$a" -gt 0 ] && echo "$a ungespeicherte Aenderungen" || echo sauber)]  $t"
+done < "$LISTE"
+W=$(frage 'Nummer:')
+
+if [ "$W" != 0 ]; then
+  D=$(sed -n "${W}p" "$LISTE")
+  [ -n "$D" ] && [ -d "$D" ] || { echo "Abbruch"; exit 1; }
+  echo "Weiterarbeiten in: $D"
+else
+  S=$(frage 'Thema in 1-3 Woertern (z.B. Issue 42 Fix):')
+  S=$(echo "$S" | tr 'A-Z' 'a-z' | sed -e 's/ä/ae/g;s/ö/oe/g;s/ü/ue/g;s/ß/ss/g' -e 's/[^a-z0-9]\{1,\}/-/g;s/^-//;s/-$//')
+  [ -n "$S" ] || { echo "Kein Thema"; exit 1; }
+fi
+
+echo; echo "Welches Tool?  1) Claude   2) Codex   3) Cursor"
+case "$(frage 'Nummer:')" in 1) T=claude ;; 2) T=codex ;; 3) T=cursor ;; *) echo "Abbruch"; exit 1 ;; esac
+
+if [ "$W" = 0 ]; then
+  "$BIN/wt-neu.sh" "$P" "$T" "$S" || exit 1
+  D="$WTO/$T-$S"
+  [ -n "$NACH" ] && (cd "$D" && eval "$NACH")
+else
+  echo "Hinweis: Das vorherige Tool in diesem Ordner muss fertig sein."
+  PROMPT="Du uebernimmst hier. Lies AGENTS.md, ISSUES.md und die neueste Uebergabe unter $ROOT/$P/sessions/ (Abschnitt Uebergabe von Claude). Pruefe dann git status und git log: der Code ist die Wahrheit, die Uebergabe nur ein Hinweis."
+  echo; echo "Diesen Satz im neuen Tool einfuegen:"; echo "$PROMPT"
+  command -v pbcopy >/dev/null && printf '%s' "$PROMPT" | pbcopy && echo "(ist schon in der Zwischenablage)"
+fi
+echo
+case "$T" in
+  cursor) open -a Cursor "$D"; echo "Cursor ist offen in $D" ;;
+  codex)  cd "$D" && exec codex ;;
+  claude) cd "$D" && exec claude ;;
+esac

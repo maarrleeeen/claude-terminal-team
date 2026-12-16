@@ -1,0 +1,6 @@
+#!/bin/bash
+# Team-Uebersicht der Claude-Terminals: "team" oeffnet die Seite, "team liste" zeigt sie als Text,
+# "team befehle" die Befehle zum Wiederoeffnen aller Terminals.
+ROOT="${CLAUDE_HANDOFFS_DIR:-$HOME/.claude-handoffs}"
+if [ "$1" = "liste" ] || [ "$1" = "befehle" ]; then exec python3 "$ROOT/bin/melden.py" "$1"; fi
+open "$ROOT/terminals.html" 2>/dev/null || xdg-open "$ROOT/terminals.html"
